@@ -13,14 +13,6 @@
 
 - ペイン操作やエージェント連携が必要な場合、Herdr 内（`HERDR_ENV=1`）であることを前提に Herdr skill を使う
 - Herdr 内でエージェント間の連携が必要な場合は、CLI ハーネス内蔵の subagent ではなく Herdr の別ペインを使う
-- Herdr 内で長い処理や委託先の完了を待つときは herdr-watch skill を使い、sleep・`herdr agent prompt --wait`・`herdr agent wait` で待たない
-
-### コマンドの待機
-
-- Herdr 内の非対話コマンドは、初回の待機時間を30秒にする
-- 30秒を超えると見込める処理は、開始時から herdr-watch skill を使う
-- 30秒待っても実行中なら、herdr-watch skill に従って同じ実行の終了を監視する。コマンドを起動し直さない
-- 監視を開始したら、待機と無関係な作業を進めるか、ターンを終える。終了通知が届くまで、sleep・write_stdin・ログの繰り返し読み取りで待たない
 
 ## Rules
 
